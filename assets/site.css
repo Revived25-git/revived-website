@@ -793,3 +793,5 @@ nav.links a.nav-gift::before { content: ""; display: inline-block; width: 7px; h
 @media (max-width: 760px) {
   .hero h1 em, .page-head.has-photo h1 em { display: inline-block; margin-top: .09em; }
 }
+.gift-band h2 { font-family: 'Alfa Slab One', 'Fraunces', Georgia, serif; font-weight: 400; letter-spacing: .01em; line-height: 1.12; text-transform: none; }
+.gift-band h2 em { font-style: normal; }
