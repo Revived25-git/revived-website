@@ -785,3 +785,11 @@ nav.links a.nav-gift::before { content: ""; display: inline-block; width: 7px; h
   .hero-ctas { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .hero-ctas .btn { box-sizing: border-box; width: 100%; min-height: 54px; padding: 0 12px; justify-content: center; text-align: center; white-space: nowrap; }
 }
+
+/* announce bar: retro slab, drawn arrow (the font has no arrow glyph) */
+.announce-bar { font-family: 'Alfa Slab One', 'Fraunces', Georgia, serif; font-weight: 400; letter-spacing: .02em; }
+.announce-bar a:not(.bar-alt)::after { content: ""; display: inline-block; width: .95em; height: .6em; margin-left: .4em; vertical-align: -.02em; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 12'%3E%3Cpath d='M0 4.5h13V0l7 6-7 6V7.5H0z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 12'%3E%3Cpath d='M0 4.5h13V0l7 6-7 6V7.5H0z'/%3E%3C/svg%3E") center / contain no-repeat; }
+.announce-bar .bar-alt { font-family: 'Fraunces', Georgia, serif; }
+@media (max-width: 760px) {
+  .hero h1 em, .page-head.has-photo h1 em { display: inline-block; margin-top: .09em; }
+}
