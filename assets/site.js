@@ -18,3 +18,40 @@ window.addEventListener('message',function(e){
     if(e.data.revivedLeadRedirect&&f){ f.parentNode.hidden=true; var d=document.getElementById('quote-done'); if(d){ d.hidden=false; d.scrollIntoView({behavior:'smooth',block:'center'}); } }
   });
 })();
+/* Live Google review count. Swaps the typed "193+ ... reviews" labels for the real number.
+   Any failure (offline, function down, bad data) leaves the typed number alone. Cached 12h in the browser. */
+(function () {
+  var URL_ = 'https://mtgrnidrpmvjegqscwsp.supabase.co/functions/v1/review-count';
+  var RE = /\b\d{3}\+(?=\s+(?:five-star\s+)?(?:Google\s+)?reviews)/g;
+  function apply(n) {
+    try {
+      var label = n + '+';
+      var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+      var node;
+      while ((node = w.nextNode())) {
+        var p = node.parentNode && node.parentNode.nodeName;
+        if (p === 'SCRIPT' || p === 'STYLE' || p === 'NOSCRIPT') continue;
+        if (RE.test(node.nodeValue)) { RE.lastIndex = 0; node.nodeValue = node.nodeValue.replace(RE, label); }
+        RE.lastIndex = 0;
+      }
+      var els = document.querySelectorAll('[aria-label*="reviews"]');
+      for (var i = 0; i < els.length; i++) {
+        var a = els[i].getAttribute('aria-label');
+        if (RE.test(a)) els[i].setAttribute('aria-label', a.replace(RE, label));
+        RE.lastIndex = 0;
+      }
+    } catch (e) {}
+  }
+  function ok(n) { return typeof n === 'number' && isFinite(n) && n >= 100 && n < 100000; }
+  try {
+    var c = JSON.parse(localStorage.getItem('rv_gcount') || 'null');
+    if (c && ok(c.n)) { apply(c.n); if (Date.now() - c.t < 12 * 3600 * 1000) return; }
+  } catch (e) {}
+  try {
+    fetch(URL_).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+      if (!d || !ok(d.count)) return;
+      apply(d.count);
+      try { localStorage.setItem('rv_gcount', JSON.stringify({ n: d.count, t: Date.now() })); } catch (e) {}
+    }).catch(function () {});
+  } catch (e) {}
+})();
